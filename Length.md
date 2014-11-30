@@ -16,3 +16,13 @@ $length = $container->length;
 
 //Result 3
 ```
+***
+
+You can also check
+```php
+$bool = $container->isEmpty();
+//Result false
+//or
+$bool = $container->isNotEmpty();
+//Result true
+```
