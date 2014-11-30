@@ -390,7 +390,7 @@ Where
 ---
 Finds and assigns all items that match condition (key or key value pairs)
 ```php
-$array     = ['foo', ['bar' => 'foobar', 'key' => 'value'], 'bar' => 'baz'];
+$array     = ['foo', ['bar' => 'foobar', 'key' => 'value'], ['bar' => 'baz']];
 $container = new Container($array);
 
 $container->where('bar');
@@ -425,7 +425,7 @@ Find where
 ---
 Returns first item that matches condition
 ```php
-$array     = ['foo', ['bar' => 'foobar', 'key' => 'value'], 'bar' => 'baz'];
+$array     = ['foo', ['bar' => 'foobar', 'key' => 'value'], ['bar' => 'baz']];
 $container = new Container($array);
 
 $found = $container->findWhere('bar');
@@ -436,11 +436,21 @@ Without
 ---
 Recursively removes values by key from Container
 ```php
-$array     = ['foo', ['bar' => 'foobar', 'key' => 'value'], 'bar' => 'baz'];
+$array     = ['foo', ['bar' => 'foobar', 'key' => 'value'], ['bar' => 'baz']];
 $container = new Container($array);
 
 $container->without('bar');
 //`$container`
-//['foo']
+//['foo', ['key' => 'value'], []]
 ```
+Line keys
+---
+Resets keys to indexes from 0
+```php
+$array     = ['someKey' => 'foo', ['bar' => 'foobar', 'key' => 'value'], 'otherKey' => ['bar' => 'baz']];
+$container = new Container($array);
 
+$container->lineKeys();
+//`$container`
+//[0 => 'foo', 1 => ['bar' => 'foobar', 'key' => 'value'], 2 => ['bar' => 'baz']]
+```
