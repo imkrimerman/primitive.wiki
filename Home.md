@@ -10,3 +10,4 @@ Add a dependency to your project's composer.json file if you use [Composer](http
     }
 }
 ```
+Check Container methods
