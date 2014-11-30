@@ -266,7 +266,7 @@ Cuts a slice of the Container
 $container->cut($offset, $length, $preserve_keys, $set);
 ```
 Encrypt
-_____
+----
 Compresses and encrypts Container items
 ```php
 $container->encrypt();
