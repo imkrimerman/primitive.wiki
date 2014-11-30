@@ -1,7 +1,7 @@
 #Construct
 Container can be constructed from array, json or file (json or serialized array)
 
-`source.json`
+`project/source.json`
 ```json
 {
   "item": "someItem",
