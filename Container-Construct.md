@@ -1,7 +1,7 @@
 #Construct
 Container can be constructed from array, json or file (json or serialized array)
 
-`project/source.json`
+`project/path/to/source.json`
 ```json
 {
   "item": "someItem",
@@ -11,7 +11,7 @@ Container can be constructed from array, json or file (json or serialized array)
   }
 }
 ```
-`project/file.php`
+`project/path/to/app.php`
 ```php
 use im\Primitive\Container;
 
@@ -32,12 +32,12 @@ $array = [ 0 => 'someItem',
 $containerEmpty     = new Container;
 $containerFromArray = new Container($array);
 $containerFromJson  = new Container($json);
-$containerFromFile  = new Container('source.json');
+$containerFromFile  = new Container('project/path/to/source.json');
 ```
 or use short syntax
 ```php
 $containerEmpty     = a();
 $containerFromArray = a($array);
 $containerFromJson  = a($json);
-$containerFromFile  = a('source.json');
+$containerFromFile  = a('project/path/to/source.json');
 ``` 
