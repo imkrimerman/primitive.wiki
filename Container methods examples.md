@@ -368,17 +368,17 @@ Take
 ---
 Assigns inner value to Container
 ```php
-$array     = ['foo', ['bar' => 'foobar']];
+$array     = ['foo', ['bar' => 'foobar'], 'bar' => 'baz'];
 $container = new Container($array);
 $container->take('bar');
 //`$container`
-//['bar' => 'foobar']
+//['baz']
 ```
 Except
 ---
 Returns copy of Container except given offset value
 ```php
-$array     = ['foo', ['bar' => 'foobar']];
+$array     = ['foo', 'bar' => ['bar' => 'foobar']];
 $container = new Container($array);
 $except    = $container->except('bar');
 //`$except`
