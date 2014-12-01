@@ -79,7 +79,7 @@ Or specify key to push
 //if key is array or Container value will be pushed inside, otherwise it will be overwritten
 $container->push('value', 1);
 //`$container`
-//['foo', ['bar' => 'foobar', 'value'], 'baz', 'value']
+//['foo', ['bar' => 'foobar', 'value'], 'baz']
 ```
 Pop
 ----
@@ -280,28 +280,40 @@ Length of the first parameter should match Container length
 $array     = ['foo', ['bar' => 'foobar'], 'baz'];
 $container = new Container($array);
 
-//If you have Container with 2 items
-$container->combine(['key_1', 'key_2'], 'keys');
-//or
-$container->combine(['value_1', 'value_2'], 'values');
+$container->combine(['key_1', 'key_2', 'key_3'], 'keys');
+//`$container`
+//[
+//  'key_1' => 'foo', 
+//  'key_2' => ['bar' => 'foobar'], 
+//  'key_3' => 'baz'
+//]
+```
+Or values
+```php
+$container->combine(['value_1', 'value_2', 'value_3'], 'values');
+//`$container`
+//[
+//  0 => 'value_1', 
+//  1 => 'value_2', 
+//  2 => 'value_3'
+//]
 ```
 Filter
 -----
 Filters items with callback
 Returns new Container with filtered items
 ```php
-$array     = ['foo', 'foo', ['bar' => 'foobar'], 'baz'];
+$array     = ['foo', 1, 3, ['bar' => 'foobar', 23], 'baz'];
 $container = new Container($array);
 
-[1, 2, 3, 'foo'];
-
 $filtered = $container->filter('is_int');
-//Result [1, 2, 3];
-
-//You can specify second parameter to filter recursively
-$filtered = $container->filter('is_int', true);
+//$filtered = [1, 3];
 ```
-
+You can specify second parameter to filter recursively
+```php
+$filtered = $container->filter('is_int', true);
+//$filtered = [1, 3, 23];
+```
 Flip
 ----
 Flips keys with values
@@ -310,6 +322,8 @@ $array     = ['foo', 'foo', ['bar' => 'foobar'], 'baz'];
 $container = new Container($array);
 
 $container->flip();
+//`$container`
+
 ```
 Each
 ----
