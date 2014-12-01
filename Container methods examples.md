@@ -140,80 +140,136 @@ Has key
 ----
 Checks if Container has key
 ```php
+$array     = ['foo', ['bar' => 'foobar'], 'baz'];
+$container = new Container($array);
+
 $bool = $container->hasKey('item');
+//$bool = false
 ```
 First key
 -----
 Get first key
 ```php
+$array     = ['foo', ['bar' => 'foobar'], 'baz'];
+$container = new Container($array);
+
 $firstKey = $container->firstKey();
+//$firstKey = 0
 ```
 Last key
 ----
 Get last key
 ```php
+$array     = ['foo', ['bar' => 'foobar'], 'baz'];
+$container = new Container($array);
+
 $lastKey = $container->lastKey();
+//$lastKey = 2
 ```
 First value
 ----
 Get first value and assign to Container (useful for chaining)
 ```php
+$array     = ['foo', ['bar' => 'foobar'], 'baz'];
+$container = new Container($array);
+
 $container->first()
-//or return first value
+//`$container`
+//['foo']
+```
+Or return first value
+```php
 $first = $container->first(true);
+//$first = 'foo'
 ```
 Last value
 ----
 Get last value and assign to Container (useful for chaining)
 ```php
-$container->last()
-//or return last value
+$array     = ['foo', ['bar' => 'foobar'], 'baz'];
+$container = new Container($array);
+
+$container->last();
+//`$container`
+//['baz']
+```
+Or return last value
+```php
 $last = $container->last(true);
+//$last = 'baz'
 ```
 Unique
 ----
 Remove duplicated values
 ```php
+$array     = ['foo', 'foo', ['bar' => 'foobar'], 'baz', 'baz'];
+$container = new Container($array);
+
 $container->unique();
+//`$container`
+//['foo', ['bar' => 'foobar'], 'baz']
 ```
 Keys
 ----
-Get keys
+Returns keys wrapped in new Container
 ```php
+$array     = ['foo', ['bar' => 'foobar'], 'baz'];
+$container = new Container($array);
+
 $keys = $container->keys();
+//`$keys`
+//[0, 1, 2]
 ```
 Values
 ----
-Get values
+Returns values wrapped in new Container
 ```php
+$array     = [2 => 'foo', 5 => ['bar' => 'foobar'], 10 => 'baz'];
+$container = new Container($array);
+
 $values = $container->values();
+//`$values`
+//['foo', ['bar' => 'foobar'], 'baz']
 ```
 Keys and values divided
 -----
 Returns new Container with keys and values divided in two arrays 'keys' and 'values'
 ```php
+$array     = ['foo', ['bar' => 'foobar'], 'baz'];
+$container = new Container($array);
+
 $divided = $container->divide();
+//`$divided`
+//[
+//  'keys'   => [0, 1, 2], 
+//  'values' => ['foo', ['bar' => 'foobar'], 'baz']
+//]
 ```
 Shuffle
 -----
 Shuffles items
 ```php
+$array     = ['foo', ['bar' => 'foobar'], 'baz'];
+$container = new Container($array);
+
 $container->shuffle();
+//`$container`
+//[['bar' => 'foobar'], 'foo', 'baz']
 ```
 Implode
 ----
-Container will flatten all items and implode them with whitespaces by default
+Container will flatten all items and return imploded string with whitespace delimiter by default
 ```php
+$array     = ['foo', ['bar' => 'foobar'], 'baz'];
+$container = new Container($array);
+
 $string = $container->implode();
-//You can specify delimiter
-$string = $container->implode(',');
+//$string = 'foo foobar baz'
 ```
-Chunk
-----
-Returns split Container into chunks each wrapped with new Container
+You can specify delimiter
 ```php
-$size = 3;
-$chunked = $container->chunk($size);
+$string = $container->implode(',');
+//$string = 'foo,foobar,baz'
 ```
 Combine
 ----
@@ -221,6 +277,9 @@ Replaces keys or values with given array
 You can specify what to combine 'keys' or 'values' with the second argument. 
 Length of the first parameter should match Container length
 ```php
+$array     = ['foo', ['bar' => 'foobar'], 'baz'];
+$container = new Container($array);
+
 //If you have Container with 2 items
 $container->combine(['key_1', 'key_2'], 'keys');
 //or
@@ -231,6 +290,9 @@ Filter
 Filters items with callback
 Returns new Container with filtered items
 ```php
+$array     = ['foo', 'foo', ['bar' => 'foobar'], 'baz'];
+$container = new Container($array);
+
 [1, 2, 3, 'foo'];
 
 $filtered = $container->filter('is_int');
@@ -244,12 +306,18 @@ Flip
 ----
 Flips keys with values
 ```php
+$array     = ['foo', 'foo', ['bar' => 'foobar'], 'baz'];
+$container = new Container($array);
+
 $container->flip();
 ```
 Each
 ----
 Traverses items
 ```php
+$array     = ['foo', 'foo', ['bar' => 'foobar'], 'baz'];
+$container = new Container($array);
+
 $sum = 100;
 $this->each(function($value) use(& $sum)
 {
@@ -260,6 +328,9 @@ Map
 ----
 Applies the callback to the Container items
 ```php
+$array     = ['foo', 'foo', ['bar' => 'foobar'], 'baz'];
+$container = new Container($array);
+
 $container->map(function($value)
 {   
     $value *= 2;
@@ -269,6 +340,9 @@ Walk
 ----
 Apply a user function to every Container item
 ```php
+$array     = ['foo', 'foo', ['bar' => 'foobar'], 'baz'];
+$container = new Container($array);
+
 //You can specify second parameter to walk recursive
 //and third to add data to the third parameter of user function 
 $data = 'Value';
@@ -282,6 +356,9 @@ Merge
 ----
 Merges array or Container
 ```php
+$array     = ['foo', 'foo', ['bar' => 'foobar'], 'baz'];
+$container = new Container($array);
+
 $container->merge(['foo','bar']);
 //You can specify exact key to merge with the second parameter
 $container->merge(['foo','bar'], 'first');
@@ -290,6 +367,9 @@ Pad
 ----
 Increases Container length with specified value
 ```php
+$array     = ['foo', 'foo', ['bar' => 'foobar'], 'baz'];
+$container = new Container($array);
+
 $increase_size = 4;
 $container->pad($increase_size, 'value');
 ```
@@ -297,6 +377,9 @@ Random
 ------
 Returns one or more random keys from Container
 ```php
+$array     = ['foo', 'foo', ['bar' => 'foobar'], 'baz'];
+$container = new Container($array);
+
 $random_key = $container->rand();
 //Set quantity of keys you want
 $random_array_of_keys = $container->rand(4);
@@ -305,6 +388,9 @@ Cut
 ----
 Cuts a slice of the Container
 ```php
+$array     = ['foo', 'foo', ['bar' => 'foobar'], 'baz'];
+$container = new Container($array);
+
 //You can return result or assign to Container with the forth parameter
 $container->cut($offset, $length, $preserve_keys, $set);
 ```
@@ -312,18 +398,27 @@ Encrypt
 ----
 Compresses and encrypts Container items
 ```php
+$array     = ['foo', 'foo', ['bar' => 'foobar'], 'baz'];
+$container = new Container($array);
+
 $container->encrypt();
 ``` 
 Decrypt
 ----
 Uncompresses and decrypts Container items
 ```php
+$array     = ['foo', 'foo', ['bar' => 'foobar'], 'baz'];
+$container = new Container($array);
+
 $container->decrypt();
 ```
 Forget
 ----
 Unsets by key or value
 ```php
+$array     = ['foo', 'foo', ['bar' => 'foobar'], 'baz'];
+$container = new Container($array);
+
 $container->forget(3);
 //Or value
 $container->forget('item', true);
@@ -344,24 +439,36 @@ Clear
 ----
 Clears container
 ```php
+$array     = ['foo', 'foo', ['bar' => 'foobar'], 'baz'];
+$container = new Container($array);
+
 $container->clear();
 ```
 Reverse
 ----
 Reverses Container items
 ```php
+$array     = ['foo', 'foo', ['bar' => 'foobar'], 'baz'];
+$container = new Container($array);
+
 $container->reverse();
 ```
 All
 ---
 Returns all items
 ```php
+$array     = ['foo', 'foo', ['bar' => 'foobar'], 'baz'];
+$container = new Container($array);
+
 $items = $container->all();
 ```
 Copy
 ---
 Returns copy of Container
 ```php
+$array     = ['foo', 'foo', ['bar' => 'foobar'], 'baz'];
+$container = new Container($array);
+
 $copy = $container->copy();
 ```
 Take
