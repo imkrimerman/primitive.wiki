@@ -274,7 +274,7 @@ Apply a user function to every Container item
 $data = 'Value';
 $this->walk(function (& $item, $key, $data)
 {
-    $item = "$prefix: $item";
+    $item = "$data: $item";
 
 }, false, $data);
 ```
