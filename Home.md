@@ -1,6 +1,6 @@
 # Welcome to the `Primitive` wiki
 
-Check Container [methods](https://github.com/imkrimerman/primitive/wiki/Methods)
+Check Container [methods](https://github.com/imkrimerman/primitive/wiki/Container-methods-examples)
 
 Installation
 ------------
