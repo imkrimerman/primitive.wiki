@@ -41,57 +41,100 @@ $containerFromArray = a($array);
 $containerFromJson  = a($json);
 $containerFromFile  = a('project/path/to/source.json');
 ``` 
-Helpers
+Bool Helpers
 -----
+Empty
 ```php
-//Emtpy
 $container->isEmpty();
 $container->isNotEmpty();
-//Associative
+```
+Associative
+```php
 $container->isAssoc();
 $container->isNotAssoc();
-//Multi-dimensional
+```
+Multi-dimensional
+```php
 $container->isMulti();
 $container->isNotMulti();
+```
+Changed
+```php
+$container->isChanged();
+$container->isNotChanged();
 ```
 Push
 -----
 Adds new value to the end
 ```php
+$array     = ['foo', ['bar' => 'foobar'], 'baz'];
+$container = new Container($array);
+
 $container->push('value');
-//or specify key to push 
-//if key is array or Container value will be pushed inside
-$container->push('value', 'nested');
+//`$container`
+//['foo', ['bar' => 'foobar'], 'baz', 'value']
+```
+Or specify key to push 
+```php
+//if key is array or Container value will be pushed inside, otherwise it will be overwritten
+$container->push('value', 1);
+//`$container`
+//['foo', ['bar' => 'foobar', 'value'], 'baz', 'value']
 ```
 Pop
 ----
 Returns and removes last value
 ```php
+$array     = ['foo', ['bar' => 'foobar'], 'baz'];
+$container = new Container($array);
+
 $pop = $container->pop();
+//`$container`
+//['foo', ['bar' => 'foobar']]
+// $pop = 'baz'
 ```
 Unshift
 -----
 Adds new value to the front
 ```php
+$array     = ['foo', ['bar' => 'foobar'], 'baz'];
+$container = new Container($array);
+
 $container->unshift('value');
+//`$container`
+//['value','foo', ['bar' => 'foobar'], 'baz']
 ```
 Shift
 -----
 Returns and removes first value 
 ```php
+$array     = ['foo', ['bar' => 'foobar'], 'baz'];
+$container = new Container($array);
+
 $shift = $container->shift();
+//`$container`
+//[['bar' => 'foobar'], 'baz']
+//$shift = 'foo'
 ```
 Find value
 ----
 Searches for a given value and returns the corresponding key if successful or false otherwise
 ```php
-$key = $container->find('someValue');
+$array     = ['foo', ['bar' => 'foobar'], 'baz'];
+$container = new Container($array);
+
+$key = $container->find('baz');
+//$key = 2
 ```
 Has
 ----
 Checks if Container has value
 ```php
-$bool = $container->has('someItem');
+$array     = ['foo', ['bar' => 'foobar'], 'baz'];
+$container = new Container($array);
+
+$bool = $container->has('foo');
+//$bool = true
 ```
 Has key
 ----
@@ -442,6 +485,15 @@ $container = new Container($array);
 $container->without('bar');
 //`$container`
 //['foo', ['key' => 'value'], []]
+```
+Intersect
+---
+Returns computed intersection in new Container
+```php
+$array     = ['foo', ['bar' => 'foobar', 'key' => 'value'], ['bar' => 'baz']];
+$container = new Container($array);
+$container->intersect(['foo']);
+//You can specify second argument to additional index check
 ```
 Line keys
 ---
