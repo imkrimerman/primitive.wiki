@@ -300,8 +300,8 @@ $container->combine(['value_1', 'value_2', 'value_3'], 'values');
 ```
 Filter
 -----
-Filters items with callback
-Returns new Container with filtered items
+Filters items with callback,
+returns new Container with filtered items
 ```php
 $array     = ['foo', 1, 3, ['bar' => 'foobar', 23], 'baz'];
 $container = new Container($array);
@@ -318,25 +318,26 @@ Flip
 ----
 Flips keys with values
 ```php
-$array     = ['foo', 'foo', ['bar' => 'foobar'], 'baz'];
+$array     = ['foo', 'baz'];
 $container = new Container($array);
 
 $container->flip();
 //`$container`
-
+//['foo' => 0, 'baz' => 1]
 ```
 Each
 ----
 Traverses items
 ```php
-$array     = ['foo', 'foo', ['bar' => 'foobar'], 'baz'];
+$array     = ['foo', 'bar', 'baz'];
 $container = new Container($array);
 
-$sum = 100;
-$this->each(function($value) use(& $sum)
+$string = '';
+$container->each(function($value) use(& $sum)
 {
-    $sum -= $value;
+    $string .= ($value === 'bar') ? ' this is' : " $value";
 });
+//$string = 'foo this is baz'
 ```
 Map
 ----
