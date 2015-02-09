@@ -2,6 +2,16 @@
 
 ####Breath fresh air and relax. All is done.
 
+###Installation
+Add a dependency to your composer.json file:
+```json
+{
+    "require": {
+        "im/primitive": "2.0.*"
+    }
+}
+```
+
 Available Types:
 
 - [Container](https://github.com/imkrimerman/primitive/wiki/Container)
