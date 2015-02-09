@@ -1,14 +1,11 @@
-# Welcome to the `Primitive` wiki
+##Welcome to the `Primitive` wiki
 
-Check Container [methods](https://github.com/imkrimerman/primitive/wiki/Container-methods-examples)
+####Breath fresh air and relax. All is done.
 
-Installation
-------------
-Add a dependency to your project's composer.json file if you use [Composer](http://getcomposer.org/) to manage the dependencies of your project:
-```json
-{
-    "require": {
-        "im/primitive": "dev-master"
-    }
-}
-```
+Available Types:
+[Container](https://github.com/imkrimerman/primitive/wiki/Container-methods-examples)
+[Object]
+[String]
+[Bool]
+[Int]
+[Float]
