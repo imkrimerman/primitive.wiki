@@ -12,7 +12,7 @@ Add a dependency to your composer.json file:
 }
 ```
 
-Available Types:
+####Available Types:
 
 - [Container](https://github.com/imkrimerman/primitive/wiki/Container)
 - [Object](https://github.com/imkrimerman/primitive/wiki/Object)
